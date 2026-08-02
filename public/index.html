@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NETRACE — IP &amp; Network Recon</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◎</span>
+    <span class="brand-name">NETRACE</span>
+    <span class="brand-tag">network &amp; ip recon</span>
+  </div>
+  <div class="topbar-status" id="clock">--:--:--</div>
+</header>
+
+<main>
+  <section class="console">
+    <div class="console-label">[ TARGET INPUT ]</div>
+    <form id="lookup-form" class="console-form">
+      <span class="prompt">&gt;</span>
+      <input
+        id="target-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="domain.com · sub.domain.com · 8.8.8.8 · 8.8.8.0/24 · AS15169 · user@domain.com"
+      />
+      <select id="type-select" title="Input type">
+        <option value="auto">auto-detect</option>
+        <option value="domain">domain / host / URL</option>
+        <option value="ip">IP address</option>
+        <option value="cidr">CIDR range</option>
+        <option value="asn">ASN</option>
+        <option value="email">email domain</option>
+      </select>
+      <button type="submit" id="run-btn">RUN</button>
+    </form>
+    <div class="console-hint">
+      Only publicly exposed information is retrieved (DNS, WHOIS, certificate transparency, ASN registries).
+      Use only on assets you own or are authorized to test.
+    </div>
+  </section>
+
+  <section id="status-line" class="status-line" hidden></section>
+
+  <section id="results" class="results" hidden>
+    <div class="results-grid" id="results-grid"></div>
+  </section>
+
+  <section id="empty-state" class="empty-state">
+    <pre class="ascii">
+    ┌─────────────────────────────┐
+    │   awaiting target...         │
+    └─────────────────────────────┘
+    </pre>
+    <p>Enter a domain, IP, CIDR range, ASN, or email domain above and hit RUN.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>NETRACE · passive OSINT lookups over DNS / WHOIS / RDAP / CT-logs</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

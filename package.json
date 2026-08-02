@@ -1,0 +1,16 @@
+{
+  "name": "ip-recon-tool",
+  "version": "1.0.0",
+  "description": "Network / OSINT recon tool — resolve IP addresses, DNS records, WHOIS, ASN, SSL cert info and subdomains from a domain, hostname, IP, CIDR range, ASN or email domain.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
